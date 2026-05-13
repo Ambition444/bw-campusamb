@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bankable Wisdom Campus Ambassador Application</title>
+    <style>
+      :root {
+        --color-bg-main: #0b0f12;
+        --color-card-bg: rgba(18, 24, 29, 0.75);
+        --color-card-border: rgba(255, 255, 255, 0.08);
+        --color-accent: #7ed957;
+        --color-accent-hover: #6bc245;
+        --color-text-primary: #ffffff;
+        --color-text-secondary: #a0aec0;
+        --color-text-muted: #718096;
+        --color-input-bg: rgba(11, 15, 18, 0.9);
+        --border-radius-md: 10px;
+        --border-radius-lg: 16px;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: var(--color-bg-main);
+        background-image:
+          radial-gradient(
+            at 10% 10%,
+            rgba(126, 217, 87, 0.08) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 90% 90%,
+            rgba(126, 217, 87, 0.05) 0px,
+            transparent 50%
+          );
+        background-attachment: fixed;
+        margin: 0;
+        padding: 2rem 1rem;
+        color: var(--color-text-primary);
+        line-height: 1.5;
+      }
+
+      .form-wrap {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .glass-panel {
+        background: var(--color-card-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--color-card-border);
+        border-radius: var(--border-radius-lg);
+        padding: 2.5rem;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .form-header {
+        margin-bottom: 2.5rem;
+        text-align: center;
+      }
+      .form-header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: var(--color-text-primary);
+        letter-spacing: -0.02em;
+      }
+      .form-header h2 {
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--color-text-secondary);
+        margin: 0;
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 1rem;
+      }
+      .badge {
+        font-size: 11px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .badge-accent {
+        background: rgba(126, 217, 87, 0.1);
+        color: var(--color-accent);
+        border: 1px solid rgba(126, 217, 87, 0.2);
+      }
+
+      .benefits-card {
+        background: linear-gradient(
+          135deg,
+          rgba(126, 217, 87, 0.08) 0%,
+          rgba(0, 0, 0, 0.2) 100%
+        );
+        border: 1px solid rgba(126, 217, 87, 0.2);
+        border-radius: var(--border-radius-md);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .benefits-card .bc-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text-secondary);
+        margin: 0 0 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .highlight-amount {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--color-accent);
+        display: block;
+        margin-bottom: 1rem;
+      }
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--color-text-primary);
+      }
+
+      .section {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--color-card-border);
+        border-radius: var(--border-radius-md);
+        padding: 1.75rem;
+        margin-bottom: 1.5rem;
+      }
+      .section-title {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin: 0 0 1.5rem;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--color-card-border);
+      }
+
+      .field {
+        margin-bottom: 1.5rem;
+      }
+      .field:last-child {
+        margin-bottom: 0;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: var(--color-text-primary);
+      }
+      .required {
+        color: var(--color-accent);
+        margin-left: 2px;
+        font-weight: bold;
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--color-text-muted);
+        margin-top: 6px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 16px;
+        background: var(--color-input-bg);
+        border: 1px solid var(--color-card-border);
+        border-radius: 8px;
+        font-size: 14px;
+        color: var(--color-text-primary);
+        box-sizing: border-box;
+        outline: none;
+        transition: all 0.2s ease;
+      }
+      input[type="text"]:focus,
+      input[type="email"]:focus,
+      input[type="tel"]:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 1px var(--color-accent);
+      }
+      select option {
+        background: #12181d;
+        color: #fff;
+      }
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .two-col .field {
+        margin-bottom: 0;
+      }
+
+      .radio-group,
+      .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .radio-item,
+      .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--color-text-secondary);
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .radio-item:hover,
+      .check-item:hover {
+        color: var(--color-text-primary);
+      }
+      .radio-item input,
+      .check-item input {
+        margin-top: 3px;
+        flex-shrink: 0;
+        accent-color: var(--color-accent);
+        cursor: pointer;
+      }
+
+      .char-counter {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        text-align: right;
+        margin-top: 6px;
+        font-family: monospace;
+      }
+      .score-tag {
+        display: inline-block;
+        font-size: 9px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--color-text-muted);
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-left: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        vertical-align: middle;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* --- CUSTOM SPINNER & STATE-BUTTON CSS --- */
+      .submit-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: var(--color-accent);
+        color: #000000;
+        border: none;
+        border-radius: 8px;
+        padding: 16px 32px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(126, 217, 87, 0.2);
+      }
+      .submit-btn:hover:not(:disabled) {
+        background: var(--color-accent-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(126, 217, 87, 0.3);
+      }
+      .submit-btn:disabled {
+        background: #4a5568;
+        color: #cbd5e0;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+      .spinner {
+        display: none;
+        width: 18px;
+        height: 18px;
+        border: 2.5px solid rgba(0, 0, 0, 0.2);
+        border-left-color: #000000;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      .submit-btn:disabled .spinner {
+        display: inline-block;
+        border-left-color: #ffffff;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .disclaimer {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        text-align: center;
+        margin-top: 16px;
+        line-height: 1.6;
+      }
+      .divider {
+        border: none;
+        border-top: 1px solid var(--color-card-border);
+        margin: 1.5rem 0;
+      }
+
+      .banner {
+        display: none;
+        padding: 1.25rem;
+        border-radius: var(--border-radius-md);
+        text-align: center;
+        font-weight: 500;
+        font-size: 14px;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(8px);
+      }
+      .success-banner {
+        background: rgba(126, 217, 87, 0.1);
+        border: 1px solid var(--color-accent);
+        color: var(--color-accent);
+      }
+      .error-banner {
+        background: rgba(245, 101, 101, 0.1);
+        border: 1px solid #f56565;
+        color: #f56565;
+      }
+
+      @media (max-width: 640px) {
+        .glass-panel {
+          padding: 1.5rem;
+        }
+        .two-col {
+          grid-template-columns: 1fr;
+          gap: 1.5rem;
+        }
+        .benefits-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <script>
+      // Dynamic session history to block repeated submissions
+      var submittedEmails = [];
+      var submittedPhones = [];
+      var isSubmitting = false;
+
+      function validateSubmission(event) {
+        // Grab elements securely
+        var form = document.getElementById("application_form");
+        var btn = document.getElementById("submit_btn");
+        var btnText = document.getElementById("btn_text");
+        var errBanner = document.getElementById("error_banner");
+        var sucBanner = document.getElementById("success_banner");
+
+        // Extract input metrics natively
+        var emailInput = document
+          .getElementById("user_email")
+          .value.trim()
+          .toLowerCase();
+        var phoneInput = document.getElementById("user_phone").value.trim();
+
+        // Reset status banners initially
+        errBanner.style.display = "none";
+        sucBanner.style.display = "none";
+
+        // 1. Double Submission Flag Trap
+        if (isSubmitting) {
+          event.preventDefault();
+          return false;
+        }
+
+        // 2. Client-Side Input Duplication Check
+        if (
+          submittedEmails.includes(emailInput) ||
+          submittedPhones.includes(phoneInput)
+        ) {
+          event.preventDefault(); // Stop posting
+          errBanner.style.display = "block";
+          errBanner.innerHTML =
+            "⚠️ You have already submitted an application using this Email address or WhatsApp number.";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return false;
+        }
+
+        // Process valid transmission states
+        isSubmitting = true;
+        btn.disabled = true;
+        btnText.innerText = "Submitting Application...";
+
+        // Log tracked session arrays directly
+        submittedEmails.push(emailInput);
+        submittedPhones.push(phoneInput);
+
+        return true; // Let the POST request process directly
+      }
+
+      function handleFormSubmit() {
+        if (isSubmitting) {
+          var form = document.getElementById("application_form");
+          var btn = document.getElementById("submit_btn");
+          var btnText = document.getElementById("btn_text");
+          var sucBanner = document.getElementById("success_banner");
+
+          // Clean execution resolution
+          sucBanner.style.display = "block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          form.reset();
+
+          // Zero out counters
+          document.getElementById("lc").textContent = "0/500";
+          document.getElementById("bc").textContent = "0/500";
+          document.getElementById("wc").textContent = "0/600";
+
+          // Reset button states beautifully
+          isSubmitting = false;
+          btn.disabled = false;
+          btnText.innerText = "Submit Application Submission ↗";
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="form-wrap">
+      <iframe
+        name="hidden_iframe"
+        id="hidden_iframe"
+        style="display: none"
+        onload="handleFormSubmit()"
+      ></iframe>
+
+      <div class="glass-panel">
+        <div id="success_banner" class="banner success-banner">
+          🚀 Application submitted successfully! We will review your profile and
+          reach out soon.
+        </div>
+        <div id="error_banner" class="banner error-banner"></div>
+
+        <div class="form-header">
+          <div class="badge-row">
+            <span class="badge badge-accent"
+              >Applications open — 2026 cohort</span
+            >
+            <span class="badge badge-accent">No application fee</span>
+          </div>
+          <h1>Bankable Wisdom Campus Ambassador</h1>
+          <h2>
+            Empowering the next generation of digitally-skilled student leaders
+          </h2>
+        </div>
+
+        <div class="benefits-card">
+          <p class="bc-title">Programme Support & Perks</p>
+          <span class="highlight-amount"
+            >Up to ₦150,000 scholarship support in 2026</span
+          >
+          <div class="benefits-grid">
+            <div class="benefit-item">🎓 Two-phase performance funding</div>
+            <div class="benefit-item">🤝 1-on-1 expert mentorship access</div>
+            <div class="benefit-item">💻 ICT tools & technical support</div>
+            <div class="benefit-item">
+              📜 Professional digital skills bootcamps
+            </div>
+            <div class="benefit-item">🚀 Scalable startup opportunities</div>
+            <div class="benefit-item">⭐ Recommendation network access</div>
+          </div>
+        </div>
+
+        <form
+          id="application_form"
+          action="https://docs.google.com/forms/d/e/1FAIpQLSfRLzoEOfdkxtUUrbfEUAZHr0FjhlCiW8jNu_h1HymwptG8ZA/formResponse"
+          method="POST"
+          target="hidden_iframe"
+          onsubmit="return validateSubmission(event);"
+        >
+          <div class="section">
+            <p class="section-title">Section 1 — Personal information</p>
+            <div class="two-col">
+              <div class="field">
+                <label>First name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  name="entry.2093191337"
+                  placeholder="e.g. Chiamaka"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>Last name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  name="entry.313207950"
+                  placeholder="e.g. Okafor"
+                  required
+                />
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label>Email address <span class="required">*</span></label>
+                <input
+                  type="email"
+                  id="user_email"
+                  name="entry.402664256"
+                  placeholder="your@email.com"
+                  required
+                />
+                <p class="hint">Confirmation and updates will be sent here.</p>
+              </div>
+              <div class="field">
+                <label>WhatsApp number <span class="required">*</span></label>
+                <input
+                  type="tel"
+                  id="user_phone"
+                  name="entry.221664157"
+                  placeholder="+234 800 000 0000"
+                  required
+                />
+                <p class="hint">Used for official communication only.</p>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label>State of origin <span class="required">*</span></label>
+                <input
+                  type="text"
+                  name="entry.1503874645"
+                  placeholder="e.g. Rivers State"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>Gender</label>
+                <select name="entry.744077531">
+                  <option value="">Select...</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Section 2 — Academic background</p>
+            <div class="field">
+              <label
+                >University / Institution <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                name="entry.19134069"
+                placeholder="e.g. University of Lagos"
+                required
+              />
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label
+                  >Faculty / Department <span class="required">*</span></label
+                >
+                <input
+                  type="text"
+                  name="entry.2093794788"
+                  placeholder="e.g. Faculty of Engineering"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label>Course of study <span class="required">*</span></label>
+                <input
+                  type="text"
+                  name="entry.266537717"
+                  placeholder="e.g. Computer Science"
+                  required
+                />
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label
+                  >Current year of study <span class="required">*</span></label
+                >
+                <select name="entry.1783987250" required>
+                  <option value="">Select...</option>
+                  <option value="100 level">100 level</option>
+                  <option value="200 level">200 level</option>
+                  <option value="300 level">300 level</option>
+                  <option value="400 level">400 level</option>
+                  <option value="500 level">500 level</option>
+                  <option value="600 level">600 level</option>
+                  <option value="Postgraduate / Masters">
+                    Postgraduate / Masters
+                  </option>
+                </select>
+                <p class="hint">
+                  All levels welcome — from 100L to final year.
+                </p>
+              </div>
+              <div class="field">
+                <label>Current CGPA <span class="required">*</span></label>
+                <input
+                  type="text"
+                  name="entry.1769458476"
+                  placeholder="e.g. 3.8 / 5.0"
+                  required
+                />
+                <p class="hint">
+                  We value consistency and drive over perfection.
+                </p>
+              </div>
+            </div>
+            <div class="field">
+              <label>Student ID number</label>
+              <input
+                type="text"
+                name="entry.329830312"
+                placeholder="Helps verify student status if shortlisted"
+              />
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">
+              Section 3 — Digital & ICT skills
+              <span class="score-tag">assessed</span>
+            </p>
+            <div class="field">
+              <label
+                >How comfortable are you with digital tools for communication
+                and learning? <span class="required">*</span></label
+              >
+              <div class="radio-group">
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.1416971170"
+                    value="Beginner — I use basic apps but I learn fast"
+                    required
+                  />
+                  Beginner — I use basic apps but I learn fast</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.1416971170"
+                    value="Intermediate — comfortable with WhatsApp, Google tools, and social media"
+                    required
+                  />
+                  Intermediate — comfortable with WhatsApp, Google tools, and
+                  social media</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.1416971170"
+                    value="Advanced — I use online tools daily for content, research, or work"
+                    required
+                  />
+                  Advanced — I use online tools daily for content, research, or
+                  work</label
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label
+                >Which tools have you used in the past 3 months?
+                <span class="required">*</span>
+                <span class="score-tag">select all applied</span></label
+              >
+              <div class="checkbox-group">
+                <label class="check-item"
+                  ><input
+                    type="checkbox"
+                    name="entry.1031403985"
+                    value="WhatsApp for groups or broadcasts"
+                  />
+                  WhatsApp for groups or broadcasts</label
+                >
+                <label class="check-item"
+                  ><input
+                    type="checkbox"
+                    name="entry.1031403985"
+                    value="Google Docs / Forms / Slides"
+                  />
+                  Google Docs / Forms / Slides</label
+                >
+                <label class="check-item"
+                  ><input
+                    type="checkbox"
+                    name="entry.1031403985"
+                    value="Canva or other design tools"
+                  />
+                  Canva or other design tools</label
+                >
+                <label class="check-item"
+                  ><input
+                    type="checkbox"
+                    name="entry.1031403985"
+                    value="Social media (Instagram, X, LinkedIn, TikTok)"
+                  />
+                  Social media (Instagram, X, LinkedIn, TikTok)</label
+                >
+                <label class="check-item"
+                  ><input
+                    type="checkbox"
+                    name="entry.1031403985"
+                    value="Zoom, Google Meet, or similar platforms"
+                  />
+                  Zoom, Google Meet, or similar platforms</label
+                >
+                <label class="check-item"
+                  ><input
+                    type="checkbox"
+                    name="entry.1031403985"
+                    value="AI tools (ChatGPT, Claude, Gemini, etc.)"
+                  />
+                  AI tools (ChatGPT, Claude, Gemini, etc.)</label
+                >
+                <label class="check-item"
+                  ><input
+                    type="checkbox"
+                    name="entry.1031403985"
+                    value="None of the above"
+                  />
+                  None of the above</label
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label>Share a link to any online presence (optional)</label>
+              <input
+                type="text"
+                name="entry.849811978"
+                placeholder="LinkedIn profile, GitHub, social portfolio, etc."
+              />
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">
+              Section 4 — Leadership & community experience
+              <span class="score-tag">assessed</span>
+            </p>
+            <div class="field">
+              <label
+                >Describe a time you led a group, club, or initiative on or off
+                campus. <span class="required">*</span></label
+              >
+              <textarea
+                name="entry.239563370"
+                placeholder="Focus on execution, stakeholders, and measurable impact..."
+                oninput="
+                  document.getElementById('lc').textContent =
+                    this.value.length + '/500'
+                "
+                required
+              ></textarea>
+              <p class="char-counter" id="lc">0/500</p>
+            </div>
+            <div class="field">
+              <label
+                >Have you held any formal leadership position?
+                <span class="required">*</span></label
+              >
+              <div class="radio-group">
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.201966797"
+                    value="Yes — I currently hold one"
+                    required
+                  />
+                  Yes — I currently hold one</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.201966797"
+                    value="Yes — I held one in the past"
+                    required
+                  />
+                  Yes — I held one in the past</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.201966797"
+                    value="No, but I've led informally"
+                    required
+                  />
+                  No, but I've led informally</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.201966797"
+                    value="No"
+                    required
+                  />
+                  No</label
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label>If yes, briefly describe the role</label>
+              <input
+                type="text"
+                name="entry.1028498779"
+                placeholder="e.g. Lead Organizer, Campus Tech Summit — 2024"
+              />
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">
+              Section 5 — Entrepreneurial mindset
+              <span class="score-tag">assessed</span>
+            </p>
+            <div class="field">
+              <label
+                >Have you started, contributed to, or helped grow a business,
+                side hustle, or social project?
+                <span class="required">*</span></label
+              >
+              <div class="radio-group">
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.710576122"
+                    value="Yes — I started something myself"
+                    required
+                  />
+                  Yes — I started something myself</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.710576122"
+                    value="Yes — I contributed to someone else's initiative"
+                    required
+                  />
+                  Yes — I contributed to someone else's initiative</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.710576122"
+                    value="No, but I have an idea I'm actively working on"
+                    required
+                  />
+                  No, but I have an idea I'm actively working on</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.710576122"
+                    value="No"
+                    required
+                  />
+                  No</label
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label
+                >Tell us about it — what problem were you solving and what did
+                you learn? <span class="required">*</span></label
+              >
+              <textarea
+                name="entry.1499438222"
+                placeholder="Include metrics, user validation, or clear roadblocks resolved..."
+                oninput="
+                  document.getElementById('bc').textContent =
+                    this.value.length + '/500'
+                "
+                required
+              ></textarea>
+              <p class="char-counter" id="bc">0/500</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">
+              Section 6 — Motivation & commitment
+              <span class="score-tag">core kpi</span>
+            </p>
+            <div class="field">
+              <label
+                >Why do you want to be a Bankable Wisdom Campus Ambassador?
+                <span class="required">*</span></label
+              >
+              <textarea
+                name="entry.373298423"
+                placeholder="Articulate your intrinsic core motivation..."
+                oninput="
+                  document.getElementById('wc').textContent =
+                    this.value.length + '/600'
+                "
+                required
+              ></textarea>
+              <p class="char-counter" id="wc">0/600</p>
+            </div>
+            <div class="field">
+              <label
+                >How many students do you realistically think you can mobilise
+                from your campus in 30 days?
+                <span class="required">*</span></label
+              >
+              <div class="radio-group">
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.1711452177"
+                    value="10–20 students"
+                    required
+                  />
+                  10–20 students</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.1711452177"
+                    value="21–35 students"
+                    required
+                  />
+                  21–35 students</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.1711452177"
+                    value="36–50 students"
+                    required
+                  />
+                  36–50 students</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.1711452177"
+                    value="50+ students"
+                    required
+                  />
+                  50+ students</label
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label
+                >How much time per week can you commit to this programme?
+                <span class="required">*</span></label
+              >
+              <div class="radio-group">
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.362804190"
+                    value="2–4 hours"
+                    required
+                  />
+                  2–4 hours</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.362804190"
+                    value="5–8 hours"
+                    required
+                  />
+                  5–8 hours</label
+                >
+                <label class="radio-item"
+                  ><input
+                    type="radio"
+                    name="entry.362804190"
+                    value="8+ hours"
+                    required
+                  />
+                  8+ hours</label
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label
+                >Do you have any concerns or constraints we should know
+                about?</label
+              >
+              <textarea
+                name="entry.56152943"
+                placeholder="Academic workloads, competing operational duties, travel plans..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="section">
+            <p class="section-title">Section 7 — Reference & declaration</p>
+            <div class="field">
+              <label
+                >Name of a lecturer, supervisor, or community leader who can
+                vouch for you <span class="required">*</span></label
+              >
+              <input
+                type="text"
+                name="entry.1440560986"
+                placeholder="e.g. Dr. Adeyemi Bello, Senior Lecturer"
+                required
+              />
+            </div>
+            <div class="field">
+              <label>Their phone number or email</label>
+              <input
+                type="text"
+                name="entry.715097278"
+                placeholder="Verified exclusively for shortlisted cohorts"
+              />
+            </div>
+            <hr class="divider" />
+
+            <div class="field">
+              <label class="check-item">
+                <input
+                  type="checkbox"
+                  name="entry.306888247"
+                  value="I confirm that all information provided is true"
+                  required
+                />
+                <span
+                  >I confirm that all data provided is true and I am an enrolled
+                  Nigerian undergraduate. <span class="required">*</span></span
+                >
+              </label>
+            </div>
+            <div class="field">
+              <label class="check-item">
+                <input
+                  type="checkbox"
+                  name="entry.865831309"
+                  value="I understand scholarship support is performance-linked"
+                  required
+                />
+                <span
+                  >I acknowledge scholarship disbursements are strictly tied to
+                  verified milestone deliverables.
+                  <span class="required">*</span></span
+                >
+              </label>
+            </div>
+            <div class="field">
+              <label class="check-item">
+                <input
+                  type="checkbox"
+                  name="entry.1427486463"
+                  value="I agree to be contacted by the team"
+                  required
+                />
+                <span
+                  >I consent to official communications regarding programmatic
+                  reviews and tracking. <span class="required">*</span></span
+                >
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem">
+            <button type="submit" id="submit_btn" class="submit-btn">
+              <span class="spinner"></span>
+              <span id="btn_text">Submit Application Submission ↗</span>
+            </button>
+            <p class="disclaimer">
+              Applications processed on dynamic rolling pipelines. Action
+              metrics delivered within 7 business cycles.<br />
+              Bankable Wisdom — Creativity Zone Development Initiative (CZDI) ·
+              bankablewisdom.com
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
